@@ -1,0 +1,202 @@
+{
+  "generated": "2026-03-17T06:24:53.341Z",
+  "apps": [
+    {
+      "id": "flashcards",
+      "name": "Flashcards",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/flashcards/v1/index.html",
+          "files": {
+            "build-log": "apps/flashcards/v1/build-log.md",
+            "tests": "apps/flashcards/v1/tests.md"
+          }
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/flashcards/v2/index.html",
+          "files": {
+            "build-log": "apps/flashcards/v2/build-log.md",
+            "tests": "apps/flashcards/v2/tests.md"
+          }
+        },
+        {
+          "id": "v3",
+          "entryPoint": "apps/flashcards/v3/index.html",
+          "files": {
+            "build-log": "apps/flashcards/v3/build-log.md",
+            "tests": "apps/flashcards/v3/tests.md"
+          }
+        }
+      ],
+      "metadata": {
+        "learning-spec": "apps/flashcards/learning-spec.json",
+        "prd": "apps/flashcards/prd.md",
+        "prompts-learner": "apps/flashcards/prompts-learner.md",
+        "prompts-annotated": "apps/flashcards/prompts-annotated.md",
+        "instructor-guide": "apps/flashcards/instructor-guide.md"
+      }
+    },
+    {
+      "id": "language-learning",
+      "name": "Language Learning",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/language-learning/v1/public/index.html",
+          "files": {
+            "build-log": "apps/language-learning/v1/build-log.md",
+            "tests": "apps/language-learning/v1/tests.md"
+          }
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/language-learning/v2/public/index.html",
+          "files": {
+            "build-log": "apps/language-learning/v2/build-log.md",
+            "tests": "apps/language-learning/v2/tests.md"
+          }
+        },
+        {
+          "id": "v3",
+          "entryPoint": "apps/language-learning/v3/public/index.html",
+          "files": {
+            "build-log": "apps/language-learning/v3/build-log.md",
+            "tests": "apps/language-learning/v3/tests.md"
+          }
+        }
+      ],
+      "metadata": {
+        "learning-spec": "apps/language-learning/learning-spec.json",
+        "prd": "apps/language-learning/prd.md",
+        "prompts-learner": "apps/language-learning/prompts-learner.md",
+        "prompts-annotated": "apps/language-learning/prompts-annotated.md",
+        "instructor-guide": "apps/language-learning/instructor-guide.md"
+      }
+    },
+    {
+      "id": "pomodoro-timer",
+      "name": "Pomodoro Timer",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/pomodoro-timer/v1/index.html",
+          "files": {}
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/pomodoro-timer/v2/index.html",
+          "files": {}
+        },
+        {
+          "id": "v3",
+          "entryPoint": "apps/pomodoro-timer/v3/index.html",
+          "files": {}
+        }
+      ],
+      "metadata": {
+        "spec": "apps/pomodoro-timer/spec.md",
+        "spec-v2": "apps/pomodoro-timer/spec-v2.md",
+        "spec-v3": "apps/pomodoro-timer/spec-v3.md",
+        "prompt-log": "apps/pomodoro-timer/prompt-log.md",
+        "run-tests": "apps/pomodoro-timer/run-tests.js"
+      }
+    },
+    {
+      "id": "sleep-tracker",
+      "name": "Sleep Tracker",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/sleep-tracker/v1/index.html",
+          "files": {
+            "build-log": "apps/sleep-tracker/v1/build-log.md",
+            "tests": "apps/sleep-tracker/v1/tests.md"
+          }
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/sleep-tracker/v2/index.html",
+          "files": {
+            "build-log": "apps/sleep-tracker/v2/build-log.md",
+            "tests": "apps/sleep-tracker/v2/tests.md"
+          }
+        },
+        {
+          "id": "v3",
+          "entryPoint": "apps/sleep-tracker/v3/index.html",
+          "files": {
+            "build-log": "apps/sleep-tracker/v3/build-log.md",
+            "tests": "apps/sleep-tracker/v3/tests.md"
+          }
+        }
+      ],
+      "metadata": {
+        "learning-spec": "apps/sleep-tracker/learning-spec.json",
+        "prd": "apps/sleep-tracker/prd.md",
+        "prompts-learner": "apps/sleep-tracker/prompts-learner.md",
+        "prompts-annotated": "apps/sleep-tracker/prompts-annotated.md",
+        "instructor-guide": "apps/sleep-tracker/instructor-guide.md"
+      }
+    },
+    {
+      "id": "touch-typing",
+      "name": "Touch Typing",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/touch-typing/v1/index.html",
+          "files": {
+            "build-log": "apps/touch-typing/v1/build-log.md",
+            "tests": "apps/touch-typing/v1/tests.md"
+          }
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/touch-typing/v2/index.html",
+          "files": {
+            "build-log": "apps/touch-typing/v2/build-log.md",
+            "tests": "apps/touch-typing/v2/tests.md"
+          }
+        }
+      ],
+      "metadata": {
+        "learning-spec": "apps/touch-typing/learning-spec.json",
+        "prd": "apps/touch-typing/prd.md",
+        "prompts-learner": "apps/touch-typing/prompts-learner.md",
+        "prompts-annotated": "apps/touch-typing/prompts-annotated.md",
+        "instructor-guide": "apps/touch-typing/instructor-guide.md"
+      }
+    },
+    {
+      "id": "trivia-game",
+      "name": "Trivia Game",
+      "versions": [
+        {
+          "id": "v1",
+          "entryPoint": "apps/trivia-game/v1/index.html",
+          "files": {
+            "build-log": "apps/trivia-game/v1/build-log.md",
+            "tests": "apps/trivia-game/v1/tests.md"
+          }
+        },
+        {
+          "id": "v2",
+          "entryPoint": "apps/trivia-game/v2/index.html",
+          "files": {
+            "build-log": "apps/trivia-game/v2/build-log.md",
+            "tests": "apps/trivia-game/v2/tests.md"
+          }
+        }
+      ],
+      "metadata": {
+        "learning-spec": "apps/trivia-game/learning-spec.json",
+        "prd": "apps/trivia-game/prd.md",
+        "prompts-learner": "apps/trivia-game/prompts-learner.md",
+        "prompts-annotated": "apps/trivia-game/prompts-annotated.md",
+        "instructor-guide": "apps/trivia-game/instructor-guide.md"
+      }
+    }
+  ]
+}

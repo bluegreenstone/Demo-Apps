@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITA Course Apps</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --bg: #f8f9fa;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --text-secondary: #6b7280;
+  --code-bg: #1e1e2e;
+  --code-text: #cdd6f4;
+  --radius: 8px;
+  --transition: 150ms ease;
+  --sidebar-w: 260px;
+  --topbar-h: 54px;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  overflow: hidden;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform var(--transition);
+}
+
+.sidebar-header {
+  padding: 20px 18px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.3px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.app-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.app-item:hover { background: var(--accent-light); }
+
+.app-item.active {
+  background: var(--accent-light);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.app-item .app-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.app-item .app-name { flex: 1; }
+
+.app-item .badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  min-width: 22px;
+  text-align: center;
+}
+
+/* ---- Main ---- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.version-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex-shrink: 1;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.version-tabs::-webkit-scrollbar { display: none; }
+
+.version-tab {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  color: var(--text-secondary);
+}
+
+.version-tab:hover { border-color: var(--accent); color: var(--accent); }
+.version-tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.topbar-spacer { flex: 1; }
+
+.view-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.view-toggle button {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.view-toggle button:first-child { border-right: 1px solid var(--border); }
+
+.view-toggle button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.view-toggle button:hover:not(.active) { background: var(--accent-light); color: var(--accent); }
+
+/* ---- Content ---- */
+.content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* ---- Docs Viewer ---- */
+.docs-viewer {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.docs-viewer.active { display: flex; }
+
+.doc-nav {
+  display: flex;
+  gap: 6px;
+  padding: 12px 20px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.doc-nav::-webkit-scrollbar { display: none; }
+
+.doc-item {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  color: var(--text-secondary);
+}
+
+.doc-item:hover { border-color: var(--accent); color: var(--accent); }
+.doc-item.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.doc-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px;
+}
+
+.doc-content-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.loading-spinner.active { display: flex; }
+
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-state {
+  padding: 40px;
+  text-align: center;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* ---- Markdown rendered styles ---- */
+.doc-content-inner h1 { font-size: 28px; font-weight: 700; margin: 24px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.doc-content-inner h2 { font-size: 22px; font-weight: 700; margin: 22px 0 10px; }
+.doc-content-inner h3 { font-size: 18px; font-weight: 600; margin: 18px 0 8px; }
+.doc-content-inner h4 { font-size: 16px; font-weight: 600; margin: 16px 0 6px; }
+.doc-content-inner p { margin: 10px 0; }
+.doc-content-inner ul, .doc-content-inner ol { margin: 10px 0; padding-left: 24px; }
+.doc-content-inner li { margin: 4px 0; }
+.doc-content-inner a { color: var(--accent); text-decoration: none; }
+.doc-content-inner a:hover { text-decoration: underline; }
+.doc-content-inner blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: var(--accent-light);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-secondary);
+}
+.doc-content-inner code {
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+}
+.doc-content-inner pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.doc-content-inner pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.doc-content-inner hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+.doc-content-inner table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.doc-content-inner th, .doc-content-inner td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.doc-content-inner th { background: var(--bg); font-weight: 600; }
+
+/* JSON / code highlight in pre */
+.json-key { color: #89b4fa; }
+.json-string { color: #a6e3a1; }
+.json-number { color: #fab387; }
+.json-bool { color: #cba6f7; }
+.json-null { color: #9399b2; }
+
+.code-keyword { color: #cba6f7; }
+.code-string { color: #a6e3a1; }
+.code-comment { color: #6c7086; font-style: italic; }
+.code-number { color: #fab387; }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* ---- Overlay (mobile sidebar) ---- */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 90;
+}
+.overlay.active { display: block; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    transform: translateX(-100%);
+    box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .mobile-menu-btn { display: block; }
+  .doc-content { padding: 20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" data-testid="sidebar" id="sidebar">
+  <div class="sidebar-header">FITA Course Apps</div>
+  <div class="app-list" id="app-list"></div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="mobile-menu-btn" data-testid="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">&#9776;</button>
+    <div class="topbar-title" data-testid="app-title" id="app-title">Select an App</div>
+    <div class="version-tabs" data-testid="version-tabs" id="version-tabs"></div>
+    <div class="topbar-spacer"></div>
+    <div class="view-toggle" data-testid="view-toggle">
+      <button data-testid="preview-btn" id="preview-btn" class="active">Preview</button>
+      <button data-testid="docs-btn" id="docs-btn">Docs</button>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+    <iframe class="preview-frame" data-testid="preview-frame" id="preview-frame"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+
+    <div class="docs-viewer" data-testid="docs-viewer" id="docs-viewer">
+      <div class="doc-nav" data-testid="doc-nav" id="doc-nav"></div>
+      <div class="doc-content" data-testid="doc-content" id="doc-content">
+        <div class="loading-spinner" data-testid="loading-spinner" id="loading-spinner">
+          <div class="spinner"></div>
+          <span>Loading...</span>
+        </div>
+        <div class="doc-content-inner" id="doc-content-inner"></div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="empty-state">Select an app from the sidebar to get started.</div>
+  </div>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  // ---- State ----
+  let manifest = null;
+  let state = { app: null, version: null, view: 'preview', file: null };
+
+  // ---- DOM refs ----
+  const $ = id => document.getElementById(id);
+  const appList = $('app-list');
+  const appTitle = $('app-title');
+  const versionTabs = $('version-tabs');
+  const previewBtn = $('preview-btn');
+  const docsBtn = $('docs-btn');
+  const previewFrame = $('preview-frame');
+  const docsViewer = $('docs-viewer');
+  const docNav = $('doc-nav');
+  const docContentInner = $('doc-content-inner');
+  const loadingSpinner = $('loading-spinner');
+  const emptyState = $('empty-state');
+  const sidebar = $('sidebar');
+  const overlay = $('overlay');
+  const mobileMenuBtn = $('mobile-menu-btn');
+
+  // ---- Emoji icons per app ----
+  const appIcons = {
+    'flashcards': '\u{1F4C7}',
+    'language-learning': '\u{1F30D}',
+    'pomodoro-timer': '\u{23F2}',
+    'sleep-tracker': '\u{1F634}',
+    'touch-typing': '\u{2328}',
+    'trivia-game': '\u{1F3AF}'
+  };
+
+  // ---- Label formatting ----
+  const labelMap = {
+    'prd': 'PRD',
+    'learning-spec': 'Learning Spec',
+    'prompts-learner': 'Prompts (Learner)',
+    'prompts-annotated': 'Prompts (Annotated)',
+    'instructor-guide': 'Instructor Guide',
+    'build-log': 'Build Log',
+    'tests': 'Tests',
+    'spec': 'Spec',
+    'spec-v2': 'Spec v2',
+    'spec-v3': 'Spec v3',
+    'prompt-log': 'Prompt Log',
+    'run-tests': 'Run Tests'
+  };
+
+  function formatLabel(key) {
+    if (labelMap[key]) return labelMap[key];
+    return key.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+
+  // ---- Load manifest ----
+  async function init() {
+    try {
+      const resp = await fetch('manifest.json');
+      manifest = await resp.json();
+    } catch(e) {
+      document.body.innerHTML = '<div style="padding:40px;color:#dc2626;">Failed to load manifest.json</div>';
+      return;
+    }
+    renderSidebar();
+    parseHash();
+    window.addEventListener('hashchange', parseHash);
+  }
+
+  // ---- Sidebar ----
+  function renderSidebar() {
+    appList.innerHTML = '';
+    manifest.apps.forEach(app => {
+      const el = document.createElement('div');
+      el.className = 'app-item';
+      el.setAttribute('data-testid', 'app-item');
+      el.setAttribute('data-app', app.id);
+      el.innerHTML = `
+        <div class="app-icon">${appIcons[app.id] || '\u{1F4E6}'}</div>
+        <span class="app-name">${app.name}</span>
+        <span class="badge">${app.versions.length}</span>
+      `;
+      el.addEventListener('click', () => {
+        const latestVersion = app.versions[app.versions.length - 1].id;
+        navigate({ app: app.id, version: latestVersion, view: state.view, file: null });
+        closeMobileMenu();
+      });
+      appList.appendChild(el);
+    });
+  }
+
+  function highlightSidebarItem() {
+    appList.querySelectorAll('.app-item').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-app') === state.app);
+    });
+  }
+
+  // ---- Navigation ----
+  function navigate(newState) {
+    state = { ...state, ...newState };
+    updateHash();
+    render();
+  }
+
+  function updateHash() {
+    const parts = [];
+    if (state.app) parts.push('app=' + state.app);
+    if (state.version) parts.push('v=' + state.version);
+    if (state.view) parts.push('view=' + state.view);
+    if (state.file) parts.push('file=' + state.file);
+    const hash = '#' + parts.join('&');
+    if (window.location.hash !== hash) {
+      history.pushState(null, '', hash);
+    }
+  }
+
+  function parseHash() {
+    const hash = window.location.hash.slice(1);
+    const params = {};
+    hash.split('&').forEach(pair => {
+      const [k, v] = pair.split('=');
+      if (k && v) params[k] = v;
+    });
+
+    if (params.app && getApp(params.app)) {
+      state.app = params.app;
+      const app = getApp(state.app);
+      state.version = params.v && app.versions.find(v => v.id === params.v) ? params.v : app.versions[app.versions.length - 1].id;
+      state.view = params.view === 'docs' ? 'docs' : 'preview';
+      state.file = params.file || null;
+    }
+
+    render();
+  }
+
+  function getApp(id) {
+    return manifest.apps.find(a => a.id === id);
+  }
+
+  function getVersion(app, vId) {
+    return app.versions.find(v => v.id === vId);
+  }
+
+  // ---- Render ----
+  function render() {
+    highlightSidebarItem();
+
+    if (!state.app) {
+      appTitle.textContent = 'Select an App';
+      versionTabs.innerHTML = '';
+      previewFrame.style.display = 'none';
+      docsViewer.classList.remove('active');
+      emptyState.style.display = 'flex';
+      previewFrame.src = '';
+      return;
+    }
+
+    emptyState.style.display = 'none';
+    const app = getApp(state.app);
+    if (!app) return;
+
+    appTitle.textContent = app.name;
+    renderVersionTabs(app);
+    renderViewToggle();
+
+    if (state.view === 'preview') {
+      previewFrame.style.display = 'block';
+      docsViewer.classList.remove('active');
+      const ver = getVersion(app, state.version);
+      if (ver) {
+        const newSrc = ver.entryPoint;
+        if (previewFrame.getAttribute('src') !== newSrc) {
+          previewFrame.src = newSrc;
+        }
+      }
+    } else {
+      previewFrame.style.display = 'none';
+      docsViewer.classList.add('active');
+      renderDocNav(app);
+    }
+  }
+
+  function renderVersionTabs(app) {
+    versionTabs.innerHTML = '';
+    app.versions.forEach(ver => {
+      const btn = document.createElement('button');
+      btn.className = 'version-tab' + (ver.id === state.version ? ' active' : '');
+      btn.setAttribute('data-testid', 'version-tab');
+      btn.setAttribute('data-version', ver.id);
+      btn.textContent = ver.id;
+      btn.addEventListener('click', () => {
+        navigate({ version: ver.id, file: null });
+      });
+      versionTabs.appendChild(btn);
+    });
+  }
+
+  function renderViewToggle() {
+    previewBtn.classList.toggle('active', state.view === 'preview');
+    docsBtn.classList.toggle('active', state.view === 'docs');
+  }
+
+  // ---- Doc Nav ----
+  function renderDocNav(app) {
+    docNav.innerHTML = '';
+    const ver = getVersion(app, state.version);
+    const allFiles = [];
+
+    // App-level metadata files
+    if (app.metadata) {
+      Object.keys(app.metadata).forEach(key => {
+        allFiles.push({ key, path: app.metadata[key], source: 'metadata' });
+      });
+    }
+
+    // Version-level files
+    if (ver && ver.files) {
+      Object.keys(ver.files).forEach(key => {
+        allFiles.push({ key, path: ver.files[key], source: 'version' });
+      });
+    }
+
+    if (allFiles.length === 0) {
+      docContentInner.innerHTML = '<p style="color:var(--text-secondary);">No documentation files available for this app version.</p>';
+      return;
+    }
+
+    // Auto-select first file if none selected or current file not in list
+    if (!state.file || !allFiles.find(f => f.key === state.file)) {
+      state.file = allFiles[0].key;
+      updateHash();
+    }
+
+    allFiles.forEach(f => {
+      const btn = document.createElement('button');
+      btn.className = 'doc-item' + (f.key === state.file ? ' active' : '');
+      btn.setAttribute('data-testid', 'doc-item');
+      btn.setAttribute('data-file', f.key);
+      btn.textContent = formatLabel(f.key);
+      btn.addEventListener('click', () => {
+        navigate({ file: f.key });
+      });
+      docNav.appendChild(btn);
+    });
+
+    const activeFile = allFiles.find(f => f.key === state.file);
+    if (activeFile) {
+      loadDocument(activeFile.path);
+    }
+  }
+
+  // ---- Document Loading ----
+  async function loadDocument(path) {
+    docContentInner.innerHTML = '';
+    loadingSpinner.classList.add('active');
+
+    try {
+      const resp = await fetch(path);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const text = await resp.text();
+      loadingSpinner.classList.remove('active');
+
+      if (path.endsWith('.md')) {
+        docContentInner.innerHTML = renderMarkdown(text);
+      } else if (path.endsWith('.json')) {
+        try {
+          const obj = JSON.parse(text);
+          docContentInner.innerHTML = '<pre><code>' + highlightJSON(JSON.stringify(obj, null, 2)) + '</code></pre>';
+        } catch(e) {
+          docContentInner.innerHTML = '<pre><code>' + escapeHtml(text) + '</code></pre>';
+        }
+      } else if (path.endsWith('.js')) {
+        docContentInner.innerHTML = '<pre><code>' + highlightJS(text) + '</code></pre>';
+      } else {
+        docContentInner.innerHTML = '<pre><code>' + escapeHtml(text) + '</code></pre>';
+      }
+    } catch(e) {
+      loadingSpinner.classList.remove('active');
+      docContentInner.innerHTML = '<div class="error-state">Failed to load file: ' + escapeHtml(path) + '<br><small>' + escapeHtml(e.message) + '</small></div>';
+    }
+  }
+
+  // ---- Markdown Parser ----
+  function renderMarkdown(src) {
+    // Normalize line endings
+    src = src.replace(/\r\n/g, '\n');
+
+    const lines = src.split('\n');
+    let html = '';
+    let inCodeBlock = false;
+    let codeLang = '';
+    let codeLines = [];
+    let inList = false;
+    let listType = '';
+    let inTable = false;
+    let tableRows = [];
+
+    function flushList() {
+      if (inList) {
+        html += '</' + listType + '>';
+        inList = false;
+        listType = '';
+      }
+    }
+
+    function flushTable() {
+      if (inTable && tableRows.length > 0) {
+        let t = '<table>';
+        tableRows.forEach((row, idx) => {
+          const tag = idx === 0 ? 'th' : 'td';
+          const cells = row.split('|').filter((_, i, a) => i > 0 && i < a.length - 1 || (a[0] !== '' && i === 0) || (a[a.length-1] !== '' && i === a.length-1));
+          // Better cell parsing
+          const parsed = parseTableRow(row);
+          if (idx === 1 && parsed.every(c => /^[\s:-]+$/.test(c))) {
+            // separator row, skip
+            return;
+          }
+          t += '<tr>' + parsed.map(c => '<' + tag + '>' + inlineFormat(c.trim()) + '</' + tag + '>').join('') + '</tr>';
+        });
+        t += '</table>';
+        html += t;
+        inTable = false;
+        tableRows = [];
+      }
+    }
+
+    function parseTableRow(row) {
+      let r = row.trim();
+      if (r.startsWith('|')) r = r.slice(1);
+      if (r.endsWith('|')) r = r.slice(0, -1);
+      return r.split('|');
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+
+      // Code blocks
+      if (/^```/.test(line)) {
+        if (!inCodeBlock) {
+          flushList();
+          flushTable();
+          inCodeBlock = true;
+          codeLang = line.slice(3).trim();
+          codeLines = [];
+        } else {
+          const code = codeLines.join('\n');
+          if (codeLang === 'json') {
+            html += '<pre><code>' + highlightJSON(code) + '</code></pre>';
+          } else if (codeLang === 'js' || codeLang === 'javascript') {
+            html += '<pre><code>' + highlightJS(code) + '</code></pre>';
+          } else {
+            html += '<pre><code>' + escapeHtml(code) + '</code></pre>';
+          }
+          inCodeBlock = false;
+          codeLang = '';
+        }
+        continue;
+      }
+      if (inCodeBlock) { codeLines.push(line); continue; }
+
+      // Blank line
+      if (/^\s*$/.test(line)) {
+        flushList();
+        flushTable();
+        continue;
+      }
+
+      // Table
+      if (/^\|/.test(line.trim())) {
+        flushList();
+        if (!inTable) inTable = true;
+        tableRows.push(line);
+        continue;
+      } else {
+        flushTable();
+      }
+
+      // Headings
+      const headingMatch = line.match(/^(#{1,6})\s+(.*)/);
+      if (headingMatch) {
+        flushList();
+        const level = headingMatch[1].length;
+        html += '<h' + level + '>' + inlineFormat(headingMatch[2]) + '</h' + level + '>';
+        continue;
+      }
+
+      // HR
+      if (/^(---|\*\*\*|___)\s*$/.test(line.trim())) {
+        flushList();
+        html += '<hr>';
+        continue;
+      }
+
+      // Blockquote
+      if (/^>\s?/.test(line)) {
+        flushList();
+        html += '<blockquote><p>' + inlineFormat(line.replace(/^>\s?/, '')) + '</p></blockquote>';
+        continue;
+      }
+
+      // Unordered list
+      const ulMatch = line.match(/^(\s*)[-*+]\s+(.*)/);
+      if (ulMatch) {
+        if (!inList || listType !== 'ul') {
+          flushList();
+          html += '<ul>';
+          inList = true;
+          listType = 'ul';
+        }
+        html += '<li>' + inlineFormat(ulMatch[2]) + '</li>';
+        continue;
+      }
+
+      // Ordered list
+      const olMatch = line.match(/^(\s*)\d+\.\s+(.*)/);
+      if (olMatch) {
+        if (!inList || listType !== 'ol') {
+          flushList();
+          html += '<ol>';
+          inList = true;
+          listType = 'ol';
+        }
+        html += '<li>' + inlineFormat(olMatch[2]) + '</li>';
+        continue;
+      }
+
+      // Paragraph
+      flushList();
+      html += '<p>' + inlineFormat(line) + '</p>';
+    }
+
+    flushList();
+    flushTable();
+
+    // Close unclosed code block
+    if (inCodeBlock) {
+      html += '<pre><code>' + escapeHtml(codeLines.join('\n')) + '</code></pre>';
+    }
+
+    return html;
+  }
+
+  function inlineFormat(text) {
+    text = escapeHtml(text);
+    // Images (before links)
+    text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width:100%;">');
+    // Links
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    // Bold + Italic
+    text = text.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    // Bold
+    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/__(.+?)__/g, '<strong>$1</strong>');
+    // Italic
+    text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    text = text.replace(/_(.+?)_/g, '<em>$1</em>');
+    // Inline code
+    text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+    return text;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // ---- Syntax Highlighting ----
+  function highlightJSON(str) {
+    const escaped = escapeHtml(str);
+    return escaped
+      .replace(/"([^"\\]*(\\.[^"\\]*)*)"\s*:/g, '<span class="json-key">"$1"</span>:')
+      .replace(/:\s*"([^"\\]*(\\.[^"\\]*)*)"/g, ': <span class="json-string">"$1"</span>')
+      .replace(/:\s*(-?\d+(\.\d+)?([eE][+-]?\d+)?)/g, ': <span class="json-number">$1</span>')
+      .replace(/:\s*(true|false)/g, ': <span class="json-bool">$1</span>')
+      .replace(/:\s*(null)/g, ': <span class="json-null">$1</span>');
+  }
+
+  function highlightJS(str) {
+    const escaped = escapeHtml(str);
+    return escaped
+      .replace(/(\/\/.*$)/gm, '<span class="code-comment">$1</span>')
+      .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="code-comment">$1</span>')
+      .replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g, '<span class="code-string">$1</span>')
+      .replace(/'([^']*?)'/g, '<span class="code-string">\'$1\'</span>')
+      .replace(/\b(const|let|var|function|return|if|else|for|while|class|import|export|from|default|new|this|async|await|try|catch|throw|typeof|instanceof)\b/g, '<span class="code-keyword">$1</span>')
+      .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="code-number">$1</span>');
+  }
+
+  // ---- View Toggle ----
+  previewBtn.addEventListener('click', () => navigate({ view: 'preview' }));
+  docsBtn.addEventListener('click', () => navigate({ view: 'docs', file: null }));
+
+  // ---- Mobile Menu ----
+  function closeMobileMenu() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+  }
+
+  mobileMenuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+  });
+
+  overlay.addEventListener('click', closeMobileMenu);
+
+  // ---- Init ----
+  init();
+})();
+</script>
+</body>
+</html>
